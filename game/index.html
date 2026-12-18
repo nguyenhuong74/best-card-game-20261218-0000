@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Ledger — a duel of ember, tide, thorn and star</title>
+<link rel="stylesheet" href="styles/table.css">
+</head>
+<body>
+<main id="stage" aria-label="Lantern Ledger card game">
+  <div id="felt" aria-hidden="true"></div>
+  <div id="embers" aria-hidden="true"></div>
+
+  <header id="topbar">
+    <div class="brand"><span class="brand-lantern" aria-hidden="true">✦</span> LANTERN LEDGER</div>
+    <div id="turn-banner" role="status">Round 1 · Your turn</div>
+    <div class="top-actions">
+      <button id="rules-btn" class="ghost-btn" type="button">Rules</button>
+      <button id="sound-btn" class="ghost-btn" type="button" aria-pressed="true">Sound on</button>
+      <button id="restart-btn" class="ghost-btn" type="button">Restart</button>
+    </div>
+  </header>
+
+  <section id="opponent-zone" class="zone">
+    <div class="hero-card" id="opponent-hero" data-target="opponent-hero" title="The Archivist">
+      <div class="hero-portrait archivist" aria-hidden="true"><span class="hood"></span><span class="eyes"></span></div>
+      <div class="hero-meta">
+        <div class="hero-name">THE ARCHIVIST</div>
+        <div class="hero-title">keeper of the drowned stacks</div>
+        <div class="hp-row"><span class="hp-heart">♥</span><strong id="opponent-hp">24</strong><span class="hp-max">/ 24</span><span id="opponent-shield" class="shield-chip" hidden>🛡 0</span></div>
+        <div class="hp-bar"><i id="opponent-hp-fill"></i></div>
+      </div>
+      <div class="deck-chip" id="opponent-deck">Deck 19</div>
+    </div>
+    <div class="hand-wrap">
+      <div class="zone-label">Archivist hand <span id="opponent-intent" class="intent"></span></div>
+      <div id="opponent-hand" class="hand opponent-hand"></div>
+    </div>
+  </section>
+
+  <section id="board-zone">
+    <div class="board-row" id="opponent-board" aria-label="Archivist creatures"></div>
+    <div id="midline">
+      <div id="resonance" title="Play two cards of one suit in a turn to trigger Resonance">
+        <span class="res-label">RESONANCE</span>
+        <span class="res-pips" id="resonance-pips"></span>
+        <span id="resonance-text">two of a suit = +2 lantern damage</span>
+      </div>
+      <div id="message" role="status">Choose a glowing card.</div>
+      <button id="end-turn-btn" type="button">End turn <kbd>Enter</kbd></button>
+    </div>
+    <div class="board-row" id="player-board" aria-label="Your creatures"></div>
+  </section>
+
+  <section id="player-zone" class="zone">
+    <div class="hero-card" id="player-hero">
+      <div class="hero-portrait keeper" aria-hidden="true"><span class="hood"></span><span class="eyes"></span></div>
+      <div class="hero-meta">
+        <div class="hero-name">YOU · LANTERN KEEPER</div>
+        <div class="hero-title">last light of the reading room</div>
+        <div class="hp-row"><span class="hp-heart">♥</span><strong id="player-hp">24</strong><span class="hp-max">/ 24</span><span id="player-shield" class="shield-chip" hidden>🛡 0</span></div>
+        <div class="hp-bar"><i id="player-hp-fill"></i></div>
+      </div>
+      <div class="deck-chip" id="player-deck">Deck 19</div>
+    </div>
+    <div class="hand-wrap">
+      <div class="zone-label">Your hand <span class="hint">click or press 1–6 · click a ready creature, then a target</span></div>
+      <div id="player-hand" class="hand player-hand"></div>
+    </div>
+    <div id="energy-box" title="Lantern energy">
+      <div class="energy-label">LANTERN ENERGY</div>
+      <div id="energy-pips"></div>
+      <div id="energy-text">3 / 3</div>
+    </div>
+  </section>
+
+  <aside id="log" aria-label="Duel log"></aside>
+
+  <section id="title-screen" class="overlay" hidden>
+    <div class="title-panel">
+      <div class="title-kicker">A DUEL OF EMBER · TIDE · THORN · STAR</div>
+      <h1>Lantern<br>Ledger</h1>
+      <p class="title-sub">Out-read the Archivist. Summon creatures, bend the four suits,
+      and snuff the rival lantern before yours goes dark.</p>
+      <div id="title-fan" aria-hidden="true"></div>
+      <div class="rule-chips">
+        <span>♥ 24 lantern life each</span><span>✦ energy grows every round</span>
+        <span>♨ two of a suit = Resonance</span><span>🛡 Guard must be answered</span>
+      </div>
+      <button id="play-btn" type="button">Light the lantern — Play</button>
+      <p class="title-keys">Mouse or keyboard · 1–6 play a card · Enter ends the turn · R restarts</p>
+    </div>
+  </section>
+
+  <section id="end-screen" class="overlay" hidden>
+    <div class="end-panel">
+      <div id="end-kicker">THE LEDGER CLOSES</div>
+      <h2 id="end-title">Victory</h2>
+      <p id="end-text"></p>
+      <div id="end-stats"></div>
+      <button id="again-btn" type="button">Play again</button>
+    </div>
+  </section>
+
+  <section id="rules-screen" class="overlay" hidden>
+    <div class="rules-panel">
+      <h2>How the Ledger is kept</h2>
+      <ul>
+        <li><b>Goal:</b> reduce the Archivist from 24 ♥ to 0 before your lantern dies.</li>
+        <li><b>Energy:</b> you start each turn refilled; your lantern grows by 1 every round, up to 7.</li>
+        <li><b>Creatures</b> enter tired (💤) and can attack from your next turn. Click a ready creature, then an enemy creature or the Archivist.</li>
+        <li><b>Guard 🛡</b> creatures must be attacked before anything behind them.</li>
+        <li><b>Resonance:</b> the second card you play of the same suit in one turn deals 2 extra damage to the Archivist and draws you a card.</li>
+        <li><b>Suits:</b> Ember burns, Tide draws and mends, Thorn shields and guards, Star strikes from afar.</li>
+        <li>The Archivist's hand is face-up: read its next plays and counter them.</li>
+      </ul>
+      <button id="rules-close" type="button">Back to the table</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
